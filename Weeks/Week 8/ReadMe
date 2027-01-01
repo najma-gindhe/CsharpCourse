@@ -1,1 +1,313 @@
+# C# Methods – Windows Forms
 
+## Introduction
+
+This project is a practical exercise created using C# Windows Forms in Visual Studio. The purpose of this practice is to understand how methods work in C# and how to create, call, and use methods to perform specific operations.
+
+Methods are important in programming because they allow us to organize code into reusable blocks, reduce repetition, and make programs easier to understand and maintain.
+
+## Project Objectives
+
+- Understand what methods are and why they are used.
+- Learn how to declare and call methods in C#.
+- Understand the difference between parameters and arguments.
+- Practice using methods with parameters.
+- Understand void methods.
+- Learn how to use named arguments.
+- Learn how to use default arguments.
+- Practice input validation and exception handling.
+
+## Topics Covered
+
+### 1. Methods
+
+A method is a block of code designed to perform a specific task. Methods help organize programs and allow code to be reused whenever needed.
+
+**Syntax:**
+
+```csharp
+access_modifier return_type MethodName(parameters)
+{
+    // Statements
+}
+```
+
+**Example:**
+
+```csharp
+public void Display()
+{
+    MessageBox.Show("Hello World");
+}
+```
+
+**Notes:**
+
+- `public` specifies the access modifier.
+- `void` means the method does not return a value.
+- `Display` is the method name.
+- The statements inside the method perform the required task.
+
+### 2. Parameters and Arguments
+
+Parameters are variables declared inside a method definition, while arguments are the actual values passed when calling the method.
+
+**Example:**
+
+```csharp
+public void Sum(int x, int y)
+{
+    int z = x + y;
+}
+```
+
+Calling the method:
+
+```csharp
+Sum(10, 5);
+```
+
+**Notes:**
+
+- `x` and `y` are parameters.
+- `10` and `5` are arguments.
+- The method receives the arguments and uses them to perform the calculation.
+
+### 3. Calling Methods
+
+Method calling means executing a method by using its name and providing the required arguments.
+
+**Example:**
+
+```csharp
+Sum(number1, number2);
+```
+
+**Notes:**
+
+- The method name is `Sum`.
+- `number1` and `number2` are passed as arguments.
+- The method executes when it is called.
+
+### 4. Void Methods
+
+A void method performs a specific operation but does not return a value to the calling code.
+
+**Example:**
+
+```csharp
+public void Sum(int x, int y)
+{
+    int z = x + y;
+    lblSum.Text = z.ToString();
+}
+```
+
+**Notes:**
+
+- `void` indicates that the method does not return a value.
+- The method calculates the sum.
+- The result is displayed in a Label control.
+
+### 5. Named Arguments
+
+Named arguments allow us to pass values to method parameters by specifying their names.
+
+**Example:**
+
+```csharp
+Sum(x: 10, y: 3);
+```
+
+**Notes:**
+
+- `x` receives the value 10.
+- `y` receives the value 3.
+- Named arguments improve code readability.
+- Arguments can be passed in a different order when their parameter names are specified.
+
+### 6. Default Arguments
+
+A default argument is a predefined value assigned to a method parameter. It is used automatically when the caller does not provide a value for that parameter.
+
+**Example:**
+
+```csharp
+public void Sums(int A, int B = 4)
+{
+    int z = A + B;
+    lblSum.Text = z.ToString();
+}
+```
+
+**Calling the method:**
+
+```csharp
+Sums(10);
+```
+
+**Notes:**
+
+- `A` receives the value 10.
+- `B` has a default value of 4.
+- If no second argument is provided, the method uses 4.
+- If a second argument is provided, it replaces the default value.
+
+### 7. Access Modifiers
+
+Access modifiers determine where a method or class member can be accessed within a program.
+
+**Common access modifiers:**
+
+- `public`: Allows access from other classes.
+- `private`: Restricts access to the containing class.
+
+**Example:**
+
+```csharp
+public void Sum(int x, int y)
+{
+    // Statements
+}
+
+private void Display()
+{
+    // Statements
+}
+```
+
+### 8. Exception Handling
+
+Exception handling is used to handle runtime errors and prevent unexpected program termination.
+
+**Syntax:**
+
+```csharp
+try
+{
+    // Code that may cause an error
+}
+catch (Exception ex)
+{
+    MessageBox.Show(ex.Message);
+}
+```
+
+**Notes:**
+
+- `try` contains code that may generate an exception.
+- `catch` handles the exception.
+- `Exception ex` stores information about the error.
+- `MessageBox.Show()` displays the error message.
+
+### 9. Input Validation
+
+Input validation ensures that the values entered by the user meet specific conditions before processing.
+
+**Example:**
+
+```csharp
+if (number1 > 0 && number2 > 0)
+{
+    Sum(number1, number2);
+}
+else
+{
+    MessageBox.Show("Number must be greater than 0");
+}
+```
+
+**Notes:**
+
+- The `if` statement checks the input values.
+- Both numbers must be greater than zero.
+- If the condition is true, the method is called.
+- Otherwise, an error message is displayed.
+
+## Windows Forms Controls Used
+
+| Control | Name | Purpose |
+|---|---|---|
+| TextBox | txtNum1 | Accepts the first number |
+| TextBox | txtNum2 | Accepts the second number |
+| Button | btnCalculateSum | Executes the calculation |
+| Label | lblSum | Displays the calculated result |
+| MessageBox | — | Displays validation and error messages |
+
+## Complete Project Code
+
+```csharp
+namespace Methods
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCalculateSum_Click(object sender, EventArgs e)
+        {
+            int number1, number2;
+
+            try
+            {
+                number1 = int.Parse(txtNum1.Text);
+                number2 = int.Parse(txtNum2.Text);
+
+                if (number1 > 0 && number2 > 0)
+                {
+                    // Calling method
+                    Sum(number1, number2);
+                }
+                else
+                {
+                    MessageBox.Show("Number must be greater than 0");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        public void Sum(int x, int y)
+        {
+            int z = x + y;
+            int y = x * y;
+            lblSum.Text = z.ToString();
+
+            // Named Argument
+            // Sum(x: 10, y: 3);
+        }
+
+        // Default Argument
+        public void Sums(int A, int B = 4)
+        {
+            int z = A + B;
+            lblSum.Text = z.ToString();
+        }
+    }
+}
+```
+
+## Expected Output
+
+When the user enters two positive numbers and clicks the Calculate Sum button, the application calculates their sum and displays the result in the Label.
+
+**Example:**
+
+- First Number: 10
+- Second Number: 5
+- Sum: 15
+
+**Expected Result:**
+
+```text
+10 + 5 = 15
+```
