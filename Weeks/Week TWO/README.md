@@ -47,17 +47,6 @@ private void btnClear_Click(object sender, EventArgs e)
     lblOutput.Text = "";
 }
 
-Example
-
-Input:
-
-First Name: Nimca
-Second Name: Sugaal
-Last Name: mohamud
-
-Output:
-
-Nimca Sugaal mohamud
 
 After clicking Clear, all TextBoxes and the Output Label become empty.
 
