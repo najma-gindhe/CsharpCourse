@@ -1,0 +1,498 @@
+# C# Result Calculator – Windows Forms
+
+## Introduction
+
+This project is a practical exercise created using C# Windows Forms in Visual Studio. The purpose of this practice is to understand how to calculate students' academic results using C# methods, variables, conditional statements, and input validation.
+
+The application accepts a student's full name and marks in three subjects: Programming, Database, and Networking. It calculates the total marks and average, validates student information, and determines grades and pass/fail status.
+
+## Project Objectives
+
+- Understand how to create a student result calculator using C#.
+- Practice declaring and using variables.
+- Learn how to read and process user input.
+- Understand input validation for student names and marks.
+- Practice creating methods with parameters and return values.
+- Learn how to calculate total marks and average.
+- Understand how to use conditional statements.
+- Learn how to determine student grades.
+- Understand how to determine pass or fail status.
+- Practice exception handling using try-catch.
+
+## Topics Covered
+
+### 1. Variables and Data Types
+
+Variables are used to store data in a program. C# provides different data types depending on the type of information being stored.
+
+**Example:**
+
+```csharp
+double programming, database, networking;
+string FullName;
+```
+
+**Notes:**
+
+- `double` stores numerical values, including decimal numbers.
+- `string` stores text values.
+- Variables hold information that can be used during calculations.
+
+### 2. Reading User Input
+
+User input allows a program to receive information through Windows Forms controls.
+
+**Example:**
+
+```csharp
+programming = double.Parse(txtProgramming.Text);
+database = double.Parse(txtDatabase.Text);
+networking = double.Parse(txtNetworking.Text);
+```
+
+**Notes:**
+
+- `TextBox` accepts information from the user.
+- `.Text` retrieves the entered text.
+- `double.Parse()` converts text into a double value.
+
+### 3. String Validation
+
+String validation checks whether the student's name meets specific requirements before processing.
+
+**Example:**
+
+```csharp
+string FullName;
+FullName = txtStudentName.Text.Trim();
+
+if (FullName == "")
+{
+    MessageBox.Show("Please enter your name");
+    return;
+}
+```
+
+**Notes:**
+
+- `Trim()` removes unnecessary spaces at the beginning and end.
+- The program checks whether the name is empty.
+- `return` stops the execution of the current method.
+
+### 4. Character Validation
+
+Character validation checks whether a string contains certain types of characters.
+
+**Example:**
+
+```csharp
+if (FullName.Any(char.IsDigit))
+{
+    MessageBox.Show("Fullname is not allowed to contain digits");
+    return;
+}
+```
+
+**Notes:**
+
+- `Any()` checks whether at least one character meets a condition.
+- `char.IsDigit()` checks whether a character is a digit.
+- The validation prevents numbers from appearing in the student's name.
+
+### 5. Uppercase Validation
+
+Uppercase validation checks whether the first character of a student's name is uppercase.
+
+**Example:**
+
+```csharp
+if (!char.IsUpper(FullName[0]))
+{
+    MessageBox.Show("Fullname should start with an uppercase letter");
+    return;
+}
+```
+
+**Notes:**
+
+- `FullName[0]` accesses the first character.
+- `char.IsUpper()` checks whether the character is uppercase.
+- `!` represents logical NOT.
+- The condition rejects names that do not start with an uppercase letter.
+
+### 6. Length Validation
+
+Length validation checks whether a string contains the required number of characters.
+
+**Example:**
+
+```csharp
+if (FullName.Length < 12)
+{
+    MessageBox.Show("Please Insert Fullname");
+    return;
+}
+```
+
+**Notes:**
+
+- `.Length` returns the number of characters in a string.
+- The condition checks whether the name has fewer than 12 characters.
+- The program stops if the condition is true.
+
+### 7. Boolean Methods
+
+A Boolean method is a method that returns either `true` or `false`. It is commonly used for validation and decision-making.
+
+**Example:**
+
+```csharp
+public bool validatemarks(double p, double d, double n)
+{
+    if (p < 0 || p > 100 || d < 0 || d > 100 || n < 0 || n > 100)
+    {
+        return false;
+    }
+
+    return true;
+}
+```
+
+**Notes:**
+
+- `bool` is a data type that stores `true` or `false`.
+- `return false` indicates that the marks are invalid.
+- `return true` indicates that the marks are valid.
+- `||` represents the logical OR operator.
+
+### 8. Sum Method
+
+The Sum method calculates the total marks obtained by a student in three subjects.
+
+**Example:**
+
+```csharp
+public double Sum(double p, double d, double n)
+{
+    double Sum = p + d + n;
+    return Sum;
+}
+```
+
+**Notes:**
+
+- The method receives three parameters.
+- It adds the marks from all three subjects.
+- `double` specifies the return type.
+- `return` sends the calculated result back to the calling method.
+
+### 9. Average Method
+
+The Average method calculates the student's average marks by dividing the total marks by the number of subjects.
+
+**Example:**
+
+```csharp
+public double Average(double total)
+{
+    double avg;
+    avg = total / 3;
+    return avg;
+}
+```
+
+**Notes:**
+
+- The method receives the total marks as a parameter.
+- It divides the total by three subjects.
+- It returns the calculated average.
+
+### 10. Conditional Statements
+
+Conditional statements allow a program to make decisions based on specified conditions.
+
+**Example:**
+
+```csharp
+if (grade >= 90)
+{
+    return "A";
+}
+
+if (grade >= 80)
+{
+    return "B";
+}
+
+return "F";
+```
+
+**Notes:**
+
+- `if` checks whether a condition is true.
+- `>=` means greater than or equal to.
+- The method returns a grade depending on the student's average.
+
+### 11. Grade Calculation
+
+Grade calculation determines a student's academic grade based on their average marks.
+
+**Example:**
+
+```csharp
+public String grades(double grade)
+{
+    if (grade >= 90)
+    {
+        return "A";
+    }
+
+    if (grade >= 80)
+    {
+        return "B";
+    }
+
+    return "F";
+}
+```
+
+**Notes:**
+
+- Average marks of 90 or above receive grade A.
+- Average marks of 80 or above receive grade B.
+- Other marks receive grade F.
+
+### 12. Pass and Fail Status
+
+The status method determines whether a student passes or fails based on their average marks.
+
+**Example:**
+
+```csharp
+public string status(double status)
+{
+    if (status >= 50)
+    {
+        return "pass";
+    }
+    else
+    {
+        return "false";
+    }
+}
+```
+
+**Notes:**
+
+- The method receives the student's average.
+- An average of 50 or above indicates a pass.
+- An average below 50 indicates a fail.
+- `else` executes when the `if` condition is false.
+
+### 13. Exception Handling
+
+Exception handling is used to handle runtime errors that may occur when processing user input.
+
+**Example:**
+
+```csharp
+try
+{
+    // Code that may cause an error
+}
+catch (Exception ex)
+{
+    MessageBox.Show(ex.Message);
+}
+```
+
+**Notes:**
+
+- `try` contains code that may generate an exception.
+- `catch` handles the exception.
+- `Exception ex` stores information about the error.
+- `MessageBox.Show()` displays an error message.
+
+## Windows Forms Controls Used
+
+| Control | Name | Purpose |
+|---|---|---|
+| TextBox | txtStudentName | Accepts student's full name |
+| TextBox | txtProgramming | Accepts Programming marks |
+| TextBox | txtDatabase | Accepts Database marks |
+| TextBox | txtNetworking | Accepts Networking marks |
+| Button | btnCalculate | Executes the calculations |
+| Label | lblTotal | Displays total marks |
+| Label | lblAverage | Displays average marks |
+| MessageBox | — | Displays validation and error messages |
+
+## Complete Project Code
+
+```csharp
+using System.Security.Cryptography.X509Certificates;
+
+namespace Result_Calculator
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCalculate_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Reading Marks
+                double programming, database, networking;
+
+                programming = double.Parse(txtProgramming.Text);
+                database = double.Parse(txtDatabase.Text);
+                networking = double.Parse(txtNetworking.Text);
+
+                // Reading Student Name
+                string FullName;
+                FullName = txtStudentName.Text.Trim();
+
+                if (FullName == "")
+                {
+                    MessageBox.Show("Fadlan soo gali magacada");
+                    return;
+                }
+
+                // Checking if name contains digits
+                if (FullName.Any(char.IsDigit))
+                {
+                    MessageBox.Show("Fullname is not allowed to contain digits");
+                    return;
+                }
+
+                // Checking uppercase
+                if (!char.IsUpper(FullName[0]))
+                {
+                    MessageBox.Show("Fullname should start with an uppercase letter");
+                    return;
+                }
+
+                // Checking Length
+                if (FullName.Length < 12)
+                {
+                    MessageBox.Show("Please Insert Fullname");
+                    return;
+                }
+
+                if (!validatemarks(programming, database, networking))
+                {
+                    MessageBox.Show("marks input between 0 _ 100");
+                    return;
+                }
+
+                // Calling sum function
+                double summarks = Sum(programming, database, networking);
+
+                // Display total
+                lblTotal.Text = summarks.ToString();
+
+                // Calling average
+                double avg;
+                avg = Average(summarks);
+                lblAverage.Text = avg.ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                MessageBox.Show(" Marks waxa lo ogolyahay double kaliya");
+            }
+        }
+
+        // Validating Marks
+        public bool validatemarks(double p, double d, double n)
+        {
+            if (p < 0 || p > 100 || d < 0 || d > 100 || n < 0 || n > 100)
+            {
+                MessageBox.Show("Marks between (1-100)");
+                return false;
+            }
+
+            return true;
+        }
+
+        // Sum Function
+        public double Sum(double p, double d, double n)
+        {
+            double Sum = p + d + n;
+            return Sum;
+        }
+
+        // Average Function
+        public double Average(double total)
+        {
+            double avg;
+            avg = total / 3;
+            return avg;
+        }
+
+        // Grade Function
+        public String grades(double grade)
+        {
+            if (grade >= 90)
+            {
+                return "A";
+            }
+
+            if (grade >= 80)
+            {
+                return "B";
+            }
+
+            return "F";
+        }
+
+        // Status Function
+        public string status(double status)
+        {
+            if (status >= 50)
+            {
+                return "pass";
+            }
+            else
+            {
+                return "false";
+            }
+        }
+    }
+}
+```
+
+## Expected Output
+
+When the user enters a student's full name and marks in the three subjects and clicks the Calculate button, the application validates the information and calculates the total marks and average.
+
+**Example:**
+
+- Student Name: Ahmed Mohamed Hassan
+- Programming: 90
+- Database: 80
+- Networking: 70
+
+**Expected Result:**
+
+```text
+Student Name: Ahmed Mohamed Hassan
+
+Programming: 90
+Database: 80
+Networking: 70
+
+Total Marks: 240
+Average: 80
+
+Grade: B
+Status: Pass
+```
